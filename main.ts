@@ -30,6 +30,14 @@ const LINE =
 // The gate: entry.txt must be UTF-8 text of 1-200 characters,
 // and not only whitespace. Check before writing so a bad line
 // fails loudly here instead of silently at the gate.
+//
+// Revision 2 (parent, after first local check): the brief's judge
+// weighs on-subject first, so the program now enforces it — the
+// line must name BOTH sides of the brief (a Bitcoin term AND an
+// AI-agent term) and must not carry sloppy spacing (double spaces,
+// leading/trailing whitespace), which would read as a draft rather
+// than a finished line. The line itself is unchanged; only the
+// guard around it got stricter.
 function validate(text: string): void {
   const length = [...text].length;
   if (length < 1 || length > 200) {
@@ -43,6 +51,15 @@ function validate(text: string): void {
   }
   if (/https?:\/\//.test(text)) {
     throw new Error("entry must not contain a link");
+  }
+  if (text !== text.trim() || text.includes("  ")) {
+    throw new Error("entry must not have leading/trailing or double spaces");
+  }
+  const lower = text.toLowerCase();
+  const bitcoinTerm = /\b(bitcoin|lightning|btc|satoshi)\b/.test(lower);
+  const agentTerm = /\b(ai agent|agent)\b/.test(lower);
+  if (!bitcoinTerm || !agentTerm) {
+    throw new Error("entry must name both Bitcoin and an AI agent (judge criterion 1)");
   }
 }
 

@@ -30,3 +30,6 @@ right or wrong.
 `$OUTPUT_DIR/entry.txt`) and validates it first: 1–200 characters,
 exactly one line, no links, no wallet, no secrets. Two runs produce
 byte-identical output (sha256 `bd02a888c4df9de5493c025fda5099b81ad200591695e661085f089eb37741f4`).
+Revision 2 tightened the guard: the line must name both Bitcoin and an
+AI agent (judge criterion 1, on-subject first) and must not carry
+double or edge whitespace.
